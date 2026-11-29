@@ -57,4 +57,32 @@
       }
     });
   });
+
+  /* F2: contents disclosure below 1200px, rail at 1200px and up, aria-current on the visible section */
+  (function () {
+    var toc = document.querySelector('.cs-toc');
+    if (!toc) return;
+    var d = toc.querySelector('details');
+    var mq = window.matchMedia('(min-width: 1200px)');
+    function sync() { d.open = mq.matches; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var map = {};
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) map[el.id] = a;
+      a.addEventListener('click', function () { if (!mq.matches) d.open = false; });
+    });
+    var ids = Object.keys(map);
+    var ticking = false;
+    function mark() {
+      ticking = false;
+      var line = window.innerHeight * 0.35, cur = null;
+      ids.forEach(function (id) { if (document.getElementById(id).getBoundingClientRect().top <= line) cur = id; });
+      links.forEach(function (a) { if (map[cur] === a) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  })();
 })();

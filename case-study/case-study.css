@@ -291,3 +291,25 @@ pre { font-size: 15px; }
 
 /* Design QA fixes (DESIGN-QA-RESULT.md B6, F5) */
 .copy-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding-left: 0.9rem; padding-right: 0.9rem; }
+
+/* F2: "On this page" contents. Below 1200px a disclosure at the top; at 1200px and up a sticky left rail
+   with the current section marked by aria-current and a 2px accent-strong bar (spec 12.4). */
+.article { position: relative; }
+.cs-toc { margin: 12px auto 0; max-width: calc(760px + 2 * var(--side)); }
+.cs-toc-d { border: 1px solid var(--border); border-radius: var(--radius-inner, 16px); background: var(--surface); }
+.cs-toc-sum { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); list-style: none; }
+.cs-toc-sum::-webkit-details-marker { display: none; }
+.cs-toc-sum::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: auto; margin-top: -4px; }
+.cs-toc-d[open] > .cs-toc-sum::after { transform: rotate(-135deg); margin-top: 4px; }
+.cs-toc-d .page-subnav-inner { padding: 0 8px 8px; }
+.cs-toc-label { display: none; }
+.cs-toc a[aria-current="true"] { background: var(--rose-tint); color: var(--rose-ink); }
+@media (min-width: 1200px) {
+  .cs-toc { position: sticky; top: 104px; float: left; height: 0; width: 200px; margin: 0 0 0 max(var(--side), calc(50% - 380px - 232px)); padding: 0; z-index: 5; overflow: visible; }
+  .cs-toc-d { border: 0; background: transparent; }
+  .cs-toc-sum { display: none; }
+  .cs-toc-label { display: block; padding: 8px 0 8px 14px; margin: 0; }
+  .cs-toc .page-subnav-inner { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 2px; padding: 48px 0 0; }
+  .cs-toc a { border-radius: 0 8px 8px 0; border-left: 2px solid var(--border); padding: 0 12px; min-height: 40px; }
+  .cs-toc a[aria-current="true"] { border-left-color: var(--accent-strong); background: transparent; color: var(--ink); font-weight: 700; }
+}
