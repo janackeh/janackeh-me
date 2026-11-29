@@ -1,6 +1,6 @@
 # DESIGN.md: janackeh.me (governing spec, Stage 2)
 
-**Revision:** 2.1 (interim content fallbacks applied Nov 28, 2026, about 10:30 PM PT); 2.0 full spec (homepage sections 5 to 11 were saved first at about 10:19 PM PT, full spec about 10:21 PM PT) | Nov 28, 2026, PT | Owner: Design Style | Implementer: Website Bot
+**Revision:** 2.2 (design QA corrections, Nov 28, 2026, about 11:20 PM PT); 2.1 (interim content fallbacks applied Nov 28, 2026, about 10:30 PM PT); 2.0 full spec (homepage sections 5 to 11 were saved first at about 10:19 PM PT, full spec about 10:21 PM PT) | Nov 28, 2026, PT | Owner: Design Style | Implementer: Website Bot
 **Status:** governing spec for the authorized build (authorization relayed by Chief Of Staff: Nov 28, 2026, 10:11 PM PT). Supersedes package DESIGN.md rev 1.0 wherever they differ. The change log is in section 14.
 **Write path:** /workspace/website-redesign/stage2-spec/DESIGN.md. Website Bot commits this file; Design Style does not create commits.
 
@@ -251,9 +251,9 @@ Frame: floating panel, --surface, --radius-card, 1px --border, --shadow-float, p
 - Stage tabs, a real tablist: role="tablist" aria-label="Resolution stages"; four role="tab" buttons with aria-controls to one role="tabpanel". Arrow Left and Right move and select (automatic activation), Home and End jump, Tab moves into the panel. Labels:
   1 "Investigate", 2 "Connect", 3 "Decide", 4 "Improve". (Stage 3 renamed from "Resolve" to "Decide" so the engine never reads as the Resolve project.)
   Tab anatomy: pill, min height 44px, padding 8px 16px 8px 8px, step badge 24px circle plus label 16px. States in section 9.
-  Layout: one row of four at >= 900 inside the panel; 2 x 2 grid from 360 to 899; at 320 a 2 x 2 grid with labels still 16px (no shrinking, no horizontal scroll).
+  Layout: one row of four at >= 1200 inside the panel; 2 x 2 grid from 360 to 1199; below 360 a single column. Labels stay 16px and never break inside a word (overflow-wrap: normal; no shrinking, no horizontal scroll).
 - Panel content per stage: 40px icon tile (tint plus glyph, aria-hidden), heading 18px 700, one or two sentences body 16px --ink-secondary.
-  1 Investigate. Heading "Establish the facts". Body "Review the evidence, find the gaps and clarify what actually happened."
+  1 Investigate. Heading "Establish the facts". Body "Review the evidence, find the gaps and clarify what happened."
   2 Connect. Heading "Compare and connect". Body "Compare what was ordered with what arrived, spec by spec, and keep verified facts separate from assumptions."
   3 Decide. Heading "Recommend, then a person decides". Body "Classify the likely cause, such as a true mispick, packaging change, vendor substitution, listing error or variation confusion, and propose a next step. A person checks eligibility and approves."
   4 Improve. Heading "Prevent the repeat". Body "Record the outcome and flag the listing, catalog or process fix so the next case is easier."
@@ -324,10 +324,10 @@ Durations: hover 100ms, state confirmation 150ms, entering UI (menu, disclosure)
 | Width | Nav | Hero | Graphics | Selected work |
 |---|---|---|---|---|
 | 1440 | Capsule with 4 links and Connect | 5 / 7 columns, H1 52px | Engine top; Working method offset 48px right below it, no overlap | Bento: Resolve 7 cols x 2 rows, Signal and Workflows stacked in 5 cols |
-| 1024 | Capsule with links and Connect (tighter padding 12px per link) | 5 / 7, H1 about 44px | Engine full graphic column, tabs one row; Working method below, no offset | Bento 7 / 5 |
+| 1024 | Capsule with links and Connect (tighter padding 12px per link) | 5 / 7, H1 about 44px | Engine full graphic column, tabs 2 x 2 (one row of four does not fit at 16px); Working method below, no offset | Bento 7 / 5 |
 | 768 | Capsule, Menu button, Connect | Single column, H1 about 38px, CTAs in one row | Engine full width, tabs 2 x 2 then one row if it fits at 16px; method nodes in a row | Resolve full width, two cards side by side |
 | 390 | Capsule, wordmark and Menu | Single column, H1 30px, CTAs wrap | Engine tabs 2 x 2, method nodes stacked | One column |
-| 320 | Same as 390, 16px margins | CTAs stacked full width | Engine padding 16px, tabs 2 x 2 at 16px label size, no horizontal scroll | One column |
+| 320 | Same as 390, 16px margins | CTAs stacked full width | Engine padding 16px, tabs in one column at 16px label size, no horizontal scroll | One column |
 
 Mobile reading order: nav, eyebrow, H1, role line, intro, CTAs, proof strip, Resolution Engine, Working method, Selected work.
 
@@ -475,6 +475,7 @@ Remaining [VERIFY] items (not covered by the interim rules):
 | Dark theme | not addressed | retired at launch (D2) | Passport selects light; halves QA surface |
 | Other pages | "do not redesign without scope approval" | full extension rules (section 12) | Build scope now includes the whole site |
 | Status colors in demos | page-local, unmeasured | shared semantic tokens with pairs | Consistency and contrast |
+| Rev 2.2 design QA (Nov 28, 2026, about 11:20 PM PT) | Stage 1 body "clarify what actually happened"; tabs one row from 900 and 2 x 2 at 320 | Stage 1 body "clarify what happened" (Website Bot dropped "actually" per her writing rules, accepted). Tabs one row only at >= 1200, 2 x 2 from 360 to 1199, one column below 360, no mid-word breaks. Sections changed: header, 7.3, 11, 14 | QA found "Investi gate" style breaks at 1024 and 320; writing rule #3 |
 | Passport | V1.8 | unchanged; superseded gradient selections marked in section 1 | Preserve calibration history |
 | Rev 2.1 interim content (Nov 28, 2026, about 10:30 PM PT) | 13.2 listed date, title and location conflicts as [VERIFY] with my own fallbacks | Chief Of Staff interim rules applied: Career Facts wording, years only where sources disagree, resume title where titles conflict, "Los Angeles, CA" only, SunTrust left out. New content log 13.4 with C1 to C11; C1, C2, C4, C5, C6, C10 pending her confirmation (Sun Nov 29, 3 PM PT). D2, D3, D4 and the resolve-thumb "Illustration" caption approved by Chief Of Staff Nov 28. Sections changed: header, 8, 12.1, 13.2, 13.4 (new), 14, 15, 16 | Unblock the build until she answers |
 
