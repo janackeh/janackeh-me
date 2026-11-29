@@ -1,5 +1,5 @@
 /* ============================================================
-   Call-Note Drafting Demo — demo.js
+   Call-Note Drafting Demo: demo.js
    Rule-based portfolio mock (no API, no storage, no logging)
    ============================================================ */
 (function () {
@@ -124,7 +124,7 @@
   var toggle = $('[data-theme-toggle]');
   var sunSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
   var moonSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  var initial = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  var initial = 'light'; // dark theme retired (DESIGN.md D2)
   root.setAttribute('data-theme', initial);
   setToggle(initial);
   function setToggle(theme) {
@@ -176,7 +176,7 @@
     var key = scenarioSel.value;
     transcript.value = SAMPLES[key].text;
     closePiiPanel();
-    setStatus(draftStatus, 'Sample loaded — click "Draft note".');
+    setStatus(draftStatus, 'Sample loaded. Click "Draft note".');
   });
 
   /* ---------- PII detection ---------- */
@@ -269,7 +269,7 @@
     var items = findPii(text);
     if (items.length) {
       openPiiPanel(items);
-      setStatus(draftStatus, 'PII flagged — redact or confirm to continue.');
+      setStatus(draftStatus, 'PII flagged. Redact or confirm to continue.');
       return;
     }
     runDraft();
@@ -308,7 +308,7 @@
     state.originalDraft = { subject: out.subject, summary: out.summary };
     diffBtn.disabled = false;
     diffPanel.hidden = true;
-    setStatus(draftStatus, 'Draft ' + state.draftCount + '/' + state.draftLimit + ' ready — review and edit.');
+    setStatus(draftStatus, 'Draft ' + state.draftCount + '/' + state.draftLimit + ' ready. Review and edit.');
   }
 
   function renderOutput(out) {
@@ -358,7 +358,7 @@
     diffSummary.innerHTML = sumDiff;
     diffPanel.hidden = false;
     if (!changed) {
-      setStatus(diffStatus, 'No changes — the AI draft was kept as-is.');
+      setStatus(diffStatus, 'No changes. The AI draft was kept as-is.');
     } else {
       setStatus(diffStatus, 'Showing your edits vs. the AI draft.');
     }

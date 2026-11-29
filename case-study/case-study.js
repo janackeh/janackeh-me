@@ -1,4 +1,4 @@
-/* Case study page — theme toggle, scroll reveal, copy button */
+/* Case study page: theme toggle, scroll reveal, copy button */
 (function () {
   'use strict';
 
@@ -9,7 +9,7 @@
   var root = document.documentElement;
   var toggle = document.getElementById('themeToggle');
   var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', 'light'); // dark theme retired (DESIGN.md D2)
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

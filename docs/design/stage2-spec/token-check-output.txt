@@ -1,0 +1,462 @@
+token_check.py rerun Nov 28, 2026 10:23 PM PT after rev 2.1
+{
+ "DESIGN.md": {
+  "bytes": 56000,
+  "dash_or_arrow_chars": 0,
+  "tokens": 32,
+  "banned_accents": [],
+  "pairs": [
+   [
+    "--ink",
+    "--canvas",
+    14.93,
+    4.5,
+    "PASS",
+    "body text on page"
+   ],
+   [
+    "--ink",
+    "--surface",
+    15.95,
+    4.5,
+    "PASS",
+    "body text on cards"
+   ],
+   [
+    "--ink",
+    "--surface-sunken",
+    14.15,
+    4.5,
+    "PASS",
+    "text in nested rows"
+   ],
+   [
+    "--ink-secondary",
+    "--canvas",
+    8.04,
+    4.5,
+    "PASS",
+    "supporting text on page"
+   ],
+   [
+    "--ink-secondary",
+    "--surface",
+    8.59,
+    4.5,
+    "PASS",
+    "supporting text on cards"
+   ],
+   [
+    "--ink-secondary",
+    "--surface-sunken",
+    7.62,
+    4.5,
+    "PASS",
+    "supporting text in nested rows"
+   ],
+   [
+    "--ink-disabled",
+    "--surface",
+    5.11,
+    4.5,
+    "PASS",
+    "disabled label on card or secondary button"
+   ],
+   [
+    "--ink-disabled",
+    "--canvas",
+    4.78,
+    4.5,
+    "PASS",
+    "disabled label on page"
+   ],
+   [
+    "--rose-ink",
+    "--rose-tint",
+    11.95,
+    4.5,
+    "PASS",
+    "primary tinted button label"
+   ],
+   [
+    "--rose-ink",
+    "--rose-tint-hover",
+    10.72,
+    4.5,
+    "PASS",
+    "primary button label, hover"
+   ],
+   [
+    "--rose-ink",
+    "--rose-tint-active",
+    9.51,
+    4.5,
+    "PASS",
+    "primary button label, pressed and selected tab label"
+   ],
+   [
+    "--ink",
+    "--rose-tint",
+    13.38,
+    4.5,
+    "PASS",
+    "selected stage tab label"
+   ],
+   [
+    "--link",
+    "--canvas",
+    7.73,
+    4.5,
+    "PASS",
+    "text link on page"
+   ],
+   [
+    "--link",
+    "--surface",
+    8.26,
+    4.5,
+    "PASS",
+    "text link on cards"
+   ],
+   [
+    "--link",
+    "--rose-tint",
+    6.93,
+    4.5,
+    "PASS",
+    "link inside tinted area"
+   ],
+   [
+    "--accent-strong",
+    "--canvas",
+    7.73,
+    4.5,
+    "PASS",
+    "eyebrow label on page"
+   ],
+   [
+    "--accent-strong",
+    "--surface",
+    8.26,
+    4.5,
+    "PASS",
+    "eyebrow label on cards"
+   ],
+   [
+    "--on-accent",
+    "--accent-strong",
+    8.26,
+    4.5,
+    "PASS",
+    "number in filled step badge"
+   ],
+   [
+    "--success",
+    "--surface",
+    6.62,
+    4.5,
+    "PASS",
+    "status text on cards"
+   ],
+   [
+    "--success",
+    "--aqua-tint",
+    5.89,
+    4.5,
+    "PASS",
+    "status text on aqua node"
+   ],
+   [
+    "--ink",
+    "--orchid-tint",
+    13.65,
+    4.5,
+    "PASS",
+    "node title on orchid tint"
+   ],
+   [
+    "--ink",
+    "--periwinkle-tint",
+    13.84,
+    4.5,
+    "PASS",
+    "node title on periwinkle tint"
+   ],
+   [
+    "--ink",
+    "--aqua-tint",
+    14.21,
+    4.5,
+    "PASS",
+    "node title on aqua tint"
+   ],
+   [
+    "--ink-secondary",
+    "--orchid-tint",
+    7.35,
+    4.5,
+    "PASS",
+    "node caption on orchid tint"
+   ],
+   [
+    "--ink-secondary",
+    "--periwinkle-tint",
+    7.45,
+    4.5,
+    "PASS",
+    "node caption on periwinkle tint"
+   ],
+   [
+    "--ink-secondary",
+    "--aqua-tint",
+    7.65,
+    4.5,
+    "PASS",
+    "node caption on aqua tint"
+   ],
+   [
+    "--ink-secondary",
+    "--rose-tint",
+    7.21,
+    4.5,
+    "PASS",
+    "node caption on rose tint"
+   ],
+   [
+    "--focus",
+    "--canvas",
+    7.18,
+    3.0,
+    "PASS",
+    "focus ring on page"
+   ],
+   [
+    "--focus",
+    "--surface",
+    7.67,
+    3.0,
+    "PASS",
+    "focus ring on cards"
+   ],
+   [
+    "--focus",
+    "--rose-tint",
+    6.43,
+    3.0,
+    "PASS",
+    "focus ring around tinted button"
+   ],
+   [
+    "--focus",
+    "--rose-tint-active",
+    5.12,
+    3.0,
+    "PASS",
+    "focus ring around selected tab"
+   ],
+   [
+    "--focus",
+    "--surface-sunken",
+    6.8,
+    3.0,
+    "PASS",
+    "focus ring in nested rows"
+   ],
+   [
+    "--rose-edge",
+    "--canvas",
+    4.83,
+    3.0,
+    "PASS",
+    "primary button boundary on page"
+   ],
+   [
+    "--rose-edge",
+    "--surface",
+    5.16,
+    3.0,
+    "PASS",
+    "primary button boundary on cards"
+   ],
+   [
+    "--rose-edge",
+    "--rose-tint",
+    4.33,
+    3.0,
+    "PASS",
+    "primary button edge against its own fill"
+   ],
+   [
+    "--accent-strong",
+    "--rose-tint",
+    6.93,
+    3.0,
+    "PASS",
+    "selected stage tab 2px edge against its fill"
+   ],
+   [
+    "--accent-strong",
+    "--surface",
+    8.26,
+    3.0,
+    "PASS",
+    "selected stage tab edge against panel"
+   ],
+   [
+    "--accent-strong",
+    "--rose-tint-active",
+    5.52,
+    3.0,
+    "PASS",
+    "selected tab edge while pressed"
+   ],
+   [
+    "--edge-strong",
+    "--surface",
+    4.09,
+    3.0,
+    "PASS",
+    "secondary button and unselected tab boundary on cards"
+   ],
+   [
+    "--edge-strong",
+    "--canvas",
+    3.83,
+    3.0,
+    "PASS",
+    "secondary button and chip boundary on page"
+   ],
+   [
+    "--edge-strong",
+    "--surface-sunken",
+    3.63,
+    3.0,
+    "PASS",
+    "disclosure row boundary"
+   ],
+   [
+    "--edge-strong",
+    "--rose-tint-hover",
+    3.08,
+    3.0,
+    "PASS",
+    "edge visible on hovered tint"
+   ],
+   [
+    "--ink-secondary",
+    "--surface",
+    8.59,
+    3.0,
+    "PASS",
+    "essential icons such as chevrons and menu bars"
+   ],
+   [
+    "--success",
+    "--success-tint",
+    5.8,
+    4.5,
+    "PASS",
+    "match or added text in demos"
+   ],
+   [
+    "--warning-ink",
+    "--warning-tint",
+    6.53,
+    4.5,
+    "PASS",
+    "needs-check text in demos"
+   ],
+   [
+    "--warning-ink",
+    "--surface",
+    7.13,
+    4.5,
+    "PASS",
+    "warning text on cards"
+   ],
+   [
+    "--danger-ink",
+    "--danger-tint",
+    6.93,
+    4.5,
+    "PASS",
+    "mismatch or removed text in demos"
+   ],
+   [
+    "--danger-ink",
+    "--surface",
+    7.92,
+    4.5,
+    "PASS",
+    "error text on cards"
+   ],
+   [
+    "--code-ink",
+    "--code-bg",
+    15.63,
+    4.5,
+    "PASS",
+    "code and transcript blocks"
+   ],
+   [
+    "--ink",
+    "--success-tint",
+    13.97,
+    4.5,
+    "PASS",
+    "body text inside success callout"
+   ],
+   [
+    "--ink",
+    "--warning-tint",
+    14.6,
+    4.5,
+    "PASS",
+    "body text inside warning callout"
+   ],
+   [
+    "--ink",
+    "--danger-tint",
+    13.97,
+    4.5,
+    "PASS",
+    "body text inside danger callout"
+   ],
+   [
+    "--focus",
+    "--success-tint",
+    6.72,
+    3.0,
+    "PASS",
+    "focus ring inside success callout"
+   ],
+   [
+    "--focus",
+    "--warning-tint",
+    7.02,
+    3.0,
+    "PASS",
+    "focus ring inside warning callout"
+   ]
+  ],
+  "pair_fails": 0
+ }
+}
+
+Summary:
+tokens 32, pairs 54, pass 54, fail 0, banned accents 0, dash or arrow chars 0
+
+decorative (same formula as token_check.py; these are NOT allowed as text or as a sole state indicator; listed so nobody mistakes them for usable pairs):
+decorative: --signature (#FF58B2) on --canvas (#FAF7F2) = 2.7:1, below 3:1, pink as text, decorative only
+decorative: --signature (#FF58B2) on --surface (#FFFFFF) = 2.88:1, below 3:1, pink as icon or marker, decorative only
+decorative: --signature (#FF58B2) on --rose-tint (#FCE5F1) = 2.42:1, below 3:1, pink glyph in rose tile, decorative only
+decorative: --border (#E5DEE5) on --canvas (#FAF7F2) = 1.24:1, below 3:1, card border, decorative only
+decorative: --border (#E5DEE5) on --surface (#FFFFFF) = 1.32:1, below 3:1, card border on white, decorative only
+decorative: --rose-tint (#FCE5F1) on --canvas (#FAF7F2) = 1.12:1, below 3:1, tint fill boundary without edge, decorative only
+decorative: --rose-tint (#FCE5F1) on --surface (#FFFFFF) = 1.19:1, below 3:1, tint fill boundary on card, decorative only
+decorative: --orchid (#B985E8) on --surface (#FFFFFF) = 2.77:1, below 3:1, orchid marker, decorative only
+decorative: --periwinkle (#939BF0) on --surface (#FFFFFF) = 2.56:1, below 3:1, periwinkle marker, decorative only
+decorative: --aqua (#86D5DF) on --surface (#FFFFFF) = 1.67:1, below 3:1, aqua marker, decorative only
+decorative: --orchid (#B985E8) on --orchid-tint (#F3EAFB) = 2.37:1, below 3:1, orchid glyph in tile, decorative only
+decorative: --periwinkle (#939BF0) on --periwinkle-tint (#ECEEFD) = 2.22:1, below 3:1, periwinkle glyph in tile, decorative only
+decorative: --aqua (#86D5DF) on --aqua-tint (#E4F5F7) = 1.48:1, below 3:1, aqua glyph in tile, decorative only
