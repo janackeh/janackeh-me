@@ -207,3 +207,80 @@
 - External link status.
 
 Fix count this round: 0 build fixes by Design Style. 1 spec note (rev 2.3: header and change log). token_check: 54 of 54 pass, 0 dash characters.
+
+# Polish PR #3
+
+**Verdict: FAIL (2 small blockers, both one-line CSS fixes).** Every claimed fix works: F1, F3, F9, F10 and F11 pass, and F2 is built and keyboard accessible. The new case-study contents control adds two spec misses: rail links are 40px tall at 1200 and up, and below 1200 the current link is marked by a tint alone. Nothing else regressed. Once P1 and P2 are fixed this becomes PASS WITH FOLLOW-UPS, with no full re-run needed (a spot check of the two case-study pages at 1440 and 390 is enough).
+**Run:** Nov 28 to 29, 2026, about 11:45 PM to 12:05 AM PT, by Design Style.
+**Build tested:** https://github.com/janackeh/janackeh-me/pull/3, branch polish/2026-11-post-launch, head c2e61e1 (local HEAD matches the PR head), based on master a0c8e6b. Commits: 889bc9b (F1), 8ef4312 (F2), 6e35837 (F9, F10, F11), c2e61e1 (F3 and README). Served by http://localhost:8765 from /workspace/website/janackeh-me.
+**Spec:** DESIGN.md rev 2.3 (rev 2.4 notes added after this round, see section 14).
+**Widths:** 1440, 1200, 1199, 1024, 768, 390, 360 and 320 (900 tall, DPR 1, headless Chrome), plus 479, 480 and 359 for the breakpoint checks.
+**Not relied on:** Website Bot's release/polish/ evidence and QA-REPORT.md. All results below are from my own renders.
+**Evidence:**
+- qa-work/p3/: render.json, interact.json, b.json, f.json, token-check.out, text-*.txt, and the scripts f.py, cur.py, seg.py, interact.py and b.py.
+- qa-shots/polish/:
+  - Full pages: {home, demo, case-study, mispick-verification, investigation}-{8 widths}.png
+  - F1: F1-hero-1440.png, F1-hero-1200.png, F1-hero-1199.png
+  - F2: F2-rail-case-study-1440.png and -1200.png, F2-rail-case-study-mispick-verification-1440.png and -1200.png, F2-disclosure-closed-focus-*.png, F2-disclosure-open-*.png, F2-disclosure-current-1024.png and -390.png
+  - F9: F9-seg-390.png, -360.png, -359.png, -320.png
+  - F10: F10-inputs-*.png, F10-inputs-360-view.png
+  - F11: F11-footerdemo-320.png, F11-footerinvestigation-320.png
+  - Regression: engine-tabs-{w}.png, focus, nav and reduced-motion shots
+
+## Claimed fixes
+
+| ID | Claim | Evidence | Result |
+|---|---|---|---|
+| F1 | Proof strip three across at 1200 and up | At 1440 the three items sit at x = 80, 486, 865 in one row under both hero columns (y 958); at 1200 x = 40, 393, 718. Each item is 44px tall and every title and caption is 1 line ("Company-approved tools at work, reviewed by me" fits at 1200). 1px --border dividers between items and above the strip (decorative layout rules). At 1199 it stays stacked, as specified. Reading order stays intro, CTAs, proof, graphics; `.hero-intro` has no role or label, so display: contents drops nothing. The strip is below the fold at 1440 x 900, which is fine (F1-hero-1440.png, F1-hero-1200.png) | PASS |
+| F2 | Case-study sticky rail at 1200 and up, disclosure below | Both case-study pages. At 1440 and 1200 the rail is sticky (top 104px), 0 overlaps with content at any scroll position, aria-current moves TL;DR, Workflow, Prompt, Before and after, Metrics in order, with a 2px #852D60 bar and weight 700 on the current item. Tab order: skip link, nav, rail links, then content. Below 1200 (1199, 1024, 390): native details and summary, closed by default with JS, open without JS. Summary is 44px tall, focus ring 2px #6040A0, Enter toggles, and the accessibility tree reports expanded false then true. Choosing a link closes the disclosure and jumps to the section. But rail links are 40px tall (P1), and below 1200 the current link is shown by a tint alone (P2). Also see F12 | FAIL (P1, P2) |
+| F3 | banner.html deleted | Not in the tree at c2e61e1 (deleted in 301b135 on this branch). No page links to it | PASS |
+| F9 | Demo mode pills full width below 360 | At 359 and 320 both pills are full width (261px and 222px), 44px tall, one line each, aria-pressed unchanged. At exactly 360 they still wrap to 3 lines ("Full / summary / (v1)", 70px tall), and to 2 lines at 390. The fix matches my round 2 wording ("below 360px"), so it passes; the 360 case is my miss and is now follow-up F9b (F9-seg-*.png) | PASS |
+| F10 | Investigation Received labels above inputs below 480 | At 479, 390, 360 and 320 every label sits 6px above its input, inputs are full width (397, 308, 278, 238px) and 48px tall, and every value fits ("LEESON C4D17FK39C" no longer cut off). At 480 the side-by-side layout returns with the value fitting in a 218px field (F10-inputs-360-view.png) | PASS |
+| F11 | Footer links 44px | Every footer link on all 5 pages is 44px tall at 1440, 390 and 320 ("Read the case study", "README", "View on GitHub", nav links, LinkedIn, GitHub, Resume). render_check targets under 44px on demo and investigation dropped from 4 to 1 (the wordmark, 42px, unchanged since round 1 and accepted) | PASS |
+
+## Blockers
+
+- **P1: Case-study rail links are 40px tall at 1200 and up** (6 links on /case-study/, 7 on /case-study/mispick-verification/, each 200 x 40). This passes WCAG 2.5.8 but misses her 44px standard, which every other control on the site now meets (B6). Fix in case-study/case-study.css, inside `@media (min-width: 1200px)`: change `.cs-toc a { ... min-height: 40px; }` to `min-height: 44px;`.
+- **P2: Below 1200 the current contents link is marked by a tint alone.** `.cs-toc a[aria-current="true"]` gets #FCE5F1 fill and #352632 text, at the same weight (600) as the other links, with no border or underline (F2-disclosure-current-390.png). Spec 2.2 says tints never show state alone (same class of issue as B2, B3 and B7). Fix in case-study/case-study.css, outside the media query: `.cs-toc a[aria-current="true"] { background: var(--rose-tint); color: var(--rose-ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent-strong); }`. The 1200 and up rule already overrides background, color and weight; add `box-shadow: none;` there so the rail keeps only its left bar.
+
+## Acceptable follow-ups (judged as asked)
+- **F2 summary rows:** the labeled TL;DR rows (Problem, Role, Tools, Status) need new copy, so they wait for her content. Accepted as a follow-up.
+- **F4:** self-hosting Satoshi stays optional. Accepted as a follow-up.
+
+## Signal screenshot (F8)
+- Cropped, and the "Zendesk" label is gone. The crop was made on master in 2ea2c44 ("Signal screenshot cropped to remove the synthetic 'Zendesk' source label"), so master a0c8e6b, this branch and the live site all carry the same file (git blob d37897e, sha1 59ce3d84; the live https://janackeh.me/assets/signal-review-queue.jpg matches byte for byte). The image is 1000 x 537 (was 1000 x 584 at 86bef9b); the img tag width and height were updated to match. I viewed the file: the top row with the source label is removed, and no other content changed. This PR does not touch the image. F8 closed.
+
+## Regression
+
+| ID | Item | Evidence | Result |
+|---|---|---|---|
+| P-R1 | Tokens and pairs | tokens.css unchanged since a0c8e6b. Shipped tokens with the spec pairs: 32 tokens, 54 of 54 pairs pass, 0 dash or arrow characters, 0 banned accents. New CSS uses only existing tokens: rail bar #852D60 on canvas 7.73:1, disclosure current #352632 on #FCE5F1 11.95:1, summary chevron in --ink | PASS |
+| P-R2 | Rendered contrast | render_check: 0 text fails on all 5 pages at all 8 widths | PASS |
+| P-R3 | Overflow | 0px on all 5 pages at all 8 widths | PASS |
+| P-R4 | Text floor | Minimum 14px on all 5 pages at all 8 widths | PASS |
+| P-R5 | Targets | Unchanged from round 2 except: demo and investigation footer links now 44px (F11), and the new rail links at 40px (P1). Remaining items under 44px are inline text links (exempt) and the 42px wordmark (accepted in round 2) | FAIL (P1 only) |
+| P-R6 | Focus | Every focusable has a visible ring on every page and width; lowest ring contrast 6.8:1. New summary control: 2px #6040A0 outline | PASS |
+| P-R7 | Reduced motion | Same results as round 2: no transforms, no hidden reveal elements, no method animations. The new contents control adds no motion and scroll-behavior stays auto | PASS |
+| P-R8 | Engine tabs | Identical to round 2 at all 8 widths: labels 1 line, 44px, one row at 1200 and up, 2 x 2 from 360 to 1199, one column at 320; roving tabindex, arrows, Home, End and Start over unchanged | PASS |
+| P-R9 | Homepage layout | Only change is F1 at 1200 and up (the bento starts about 110px lower at 1440 and 1200 because the strip now sits under both columns). Below 1200 the layout is unchanged | PASS |
+| P-R10 | 13.4 strings | C1, C3 to C11 found exactly. C2 differs from the spec, see F13 (this came from master 2ea2c44, not this PR). "Los Angeles, CA" in Connect and every footer. No SunTrust, no "10+" | PASS for this PR (F13 open) |
+| P-R11 | Dash and arrow characters | 0 in visible text on all pages and widths, and 0 in shipped HTML, CSS and JS source | PASS |
+| P-R12 | Private names | 0 matches for Zendesk, real ticket or order numbers, or employee names. Both case studies keep their "illustrative" notices | PASS |
+| P-R13 | Framing | Signal framing, "Practical AI workflows", "Decide", "How I put AI to work", "Illustration" caption and Stage 1 "clarify what happened" all present | PASS |
+
+## Follow-ups (not blocking)
+- **F2 rows:** labeled TL;DR rows, waiting on copy. Open.
+- **F4:** optional Satoshi self-host. Open.
+- **F9b (new):** At 360 to about 399 the demo mode pills still wrap to 2 or 3 lines. Change the demo.css breakpoint from `@media (max-width: 359px)` to `@media (max-width: 399px)`. Spec 12.3 now says this (rev 2.4).
+- **F12 (new):** Below 1200, choosing a contents link closes the disclosure while that link still has focus, so focus falls to the body. The next Tab does continue from the target section (Chrome moves the starting point), so this is not a WCAG failure, but screen reader users lose their place. Fix in case-study.js, in the link click handler: after closing, focus the target, for example `var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }`. Skip this for the "Try the demo" link, which goes to another page.
+- **F13 (new, content, not this PR):** master 2ea2c44 changed C2 to "Escalation Specialist (stretch assignment), Zoro" to match the shipped /resume.pdf. Spec 13.4 C2 says "Escalations Specialist", from Career Facts and the job-packet resume, and round 2 listed "Escalation Specialist" as a banned variant. Both resumes exist, and they disagree. Needs Chief Of Staff to confirm this was their decision. Then I update 13.4 C2. It is still pending her confirmation on Sun Nov 29 either way.
+- **Closed this round:** F1, F3, F8, F9 (as specified), F10, F11.
+
+## Not tested (unchanged)
+- Safari, iOS, Firefox or a physical device.
+- Screen reader (the accessibility tree was checked for the summary's expanded state only).
+- 200% and 400% zoom.
+- Lighthouse and axe.
+- External link status.
+
+Fix count this round: 0 build fixes by Design Style. Spec rev 2.4 notes in 12.3, 12.4 and 14. token_check: 54 of 54 pass, 0 dash characters.
