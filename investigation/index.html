@@ -1,45 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
-  <link rel="mask-icon" href="../favicon.svg" color="#b76e79" />
-  <title>Mispick Investigation Demo — Janackeh Blackwell</title>
-  <meta name="description" content="Interactive demo of an evidence-first mispick verification workflow for customer support operations. Rule-based portfolio demo using anonymized sample data — not connected to live catalog, customer, or warehouse systems." />
+  <title>Mispick Investigation Demo | Janackeh Blackwell</title>
+  <meta name="description" content="Interactive demo of an evidence-first mispick verification workflow for customer support operations. Rule-based portfolio demo using anonymized sample data, not connected to live catalog, customer, or warehouse systems." />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="./investigation.css" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <!-- gx-nav-done -->
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to demo</a>
+  <a class="gx-skip" href="#main">Skip to content</a>
 
-  <header class="inv-header" id="header">
-    <div class="inv-header-inner">
-      <a class="brand" href="../" aria-label="Back to Janackeh Blackwell's site">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="currentColor"/>
-          <text x="16" y="23" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="700" font-size="20" fill="var(--color-bg)">J</text>
-        </svg>
-        <span class="brand-name">Janackeh Blackwell</span>
-      </a>
-      <nav class="inv-nav" aria-label="Demo navigation">
-        <a href="#intake">Evidence</a>
-        <a href="#classify">Classify</a>
-        <a href="#outputs">Outputs</a>
-        <a href="../case-study/mispick-verification/">Case study</a>
-      </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
-      </button>
-    </div>
-  </header>
+  <div class="site-nav" id="header">
+    <nav class="capsule" aria-label="Primary">
+      <a class="wordmark" href="/" aria-label="Janackeh Blackwell, home">janackeh<span class="dot" aria-hidden="true">.</span></a>
+      <ul class="nav-links" role="list"><li><a href="/#work" data-nav="work">Work</a></li><li><a href="/#approach" data-nav="approach">Approach</a></li><li><a href="/#experience" data-nav="experience">Experience</a></li><li><a href="/#about" data-nav="about">About</a></li></ul>
+      <div class="nav-actions">
+        <a class="gx-connect" href="/#contact">Connect <svg class="icon-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span class="menu-label">Menu</span><svg class="icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="menu-panel" id="menu-panel" hidden>
+        <ul role="list"><li><a href="/#work">Work</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#about">About</a></li><li class="menu-connect"><a href="/#contact">Connect</a></li><li><a href="/resume.pdf">Resume (PDF)</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <nav class="page-subnav" aria-label="On this page">
+    <div class="page-subnav-inner"><span class="page-subnav-label">On this page:</span><a href="#intake">Evidence</a><a href="#classify">Classify</a><a href="#outputs">Outputs</a><a href="/case-study/mispick-verification/">Case study</a></div>
+  </nav>
 
   <main id="main">
     <section class="inv-intro">
@@ -77,9 +71,9 @@
     <section class="zone zone-intake" id="intake">
       <div class="container">
         <div class="zone-head">
-          <span class="zone-tag">Step 1–2</span>
+          <span class="zone-tag">Steps 1 and 2</span>
           <h2>Evidence intake</h2>
-          <p class="zone-sub">Ordered details come from the order record. Received details are what the customer reports is on the box and the item — edit them to reflect the investigation.</p>
+          <p class="zone-sub">Ordered details come from the order record. Received details are what the customer reports is on the box and the item, edit them to reflect the investigation.</p>
         </div>
         <div class="intake-grid">
           <!-- Ordered (read-only) -->
@@ -110,7 +104,7 @@
     <section class="zone zone-classify" id="classify">
       <div class="container">
         <div class="zone-head">
-          <span class="zone-tag">Step 3–5</span>
+          <span class="zone-tag">Steps 3 to 5</span>
           <h2>Compare &amp; classify</h2>
           <p class="zone-sub">Field-by-field spec comparison, a decision tree that lights up the classification path, and a confidence rating backed by evidence.</p>
         </div>
@@ -165,7 +159,7 @@
               <span id="emailDiffStatus" class="status-text" aria-live="polite"></span>
             </div>
             <div id="emailDiffPanel" class="diff-panel" hidden>
-              <p class="diff-title">Changes from v1 → v2</p>
+              <p class="diff-title">Changes from v1 to v2</p>
               <div id="emailDiff" class="diff-block"></div>
             </div>
           </article>
@@ -189,7 +183,7 @@
               <span id="notesDiffStatus" class="status-text" aria-live="polite"></span>
             </div>
             <div id="notesDiffPanel" class="diff-panel" hidden>
-              <p class="diff-title">Changes from v1 → v2</p>
+              <p class="diff-title">Changes from v1 to v2</p>
               <div id="notesDiff" class="diff-block"></div>
             </div>
           </article>
@@ -228,7 +222,7 @@
 
     <footer class="inv-footer">
       <div class="container">
-        <p class="footer-note">Anonymized portfolio demo — names, order numbers, catalog item numbers, and manufacturer details are illustrative sample data. This is a rule-based demo using mock data; it is not connected to any live catalog, customer, order, or warehouse system and does not verify current product availability.</p>
+        <p class="footer-note">Anonymized portfolio demo: names, order numbers, catalog item numbers, and manufacturer details are illustrative sample data. This is a rule-based demo using mock data; it is not connected to any live catalog, customer, order, or warehouse system and does not verify current product availability.</p>
         <p class="footer-links">
           <a href="../case-study/mispick-verification/">Read the case study</a>
           <a href="https://github.com/janackeh/mispick-investigation-demo#what-it-demonstrates" target="_blank" rel="noopener noreferrer">README</a>
@@ -238,7 +232,25 @@
       </div>
     </footer>
   </main>
+  <footer class="gx-footer">
+    <div class="gx-footer-inner">
+      <div>
+        <a class="wordmark" href="/" aria-label="Janackeh Blackwell, home">janackeh<span class="dot" aria-hidden="true">.</span></a>
+        <p class="gx-footer-line">Customer operations and practical AI. Los Angeles, CA</p>
+      </div>
+      <ul class="gx-footer-links" role="list" aria-label="Footer">
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#approach">Approach</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="https://www.linkedin.com/in/janackeh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/janackeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="/resume.pdf">Resume</a></li>
+      </ul>
+      <p class="gx-footer-copy">&copy; <span data-year>2026</span> Janackeh Blackwell</p>
+    </div>
+  </footer>
 
   <script src="./investigation.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

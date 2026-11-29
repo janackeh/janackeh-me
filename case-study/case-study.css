@@ -1,35 +1,16 @@
-/* ===== Case Study page — matches janackeh.me brand ===== */
+/* ===== Case Study page: matches janackeh.me brand ===== */
 :root {
-  --bg: #fbfbfd;
-  --surface: #ffffff;
-  --surface-2: #f5f5f7;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --faint: #86868b;
-  --divider: #d2d2d7;
-  --border: #e3e3e8;
-  --accent: #b76e79;
-  --accent-soft: #f7ebed;
-  --accent-contrast: #ffffff;
-  --code-bg: #1c1c1e;
-  --code-text: #f5f5f7;
-  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.05);
-}
-[data-theme="dark"] {
-  --bg: #000000;
-  --surface: #0a0a0c;
-  --surface-2: #161618;
-  --text: #f5f5f7;
-  --muted: #a1a1a6;
-  --faint: #86868b;
-  --divider: #1d1d1f;
-  --border: #2a2a2e;
-  --accent: #d99a9f;
-  --accent-soft: #2a1a1c;
-  --accent-contrast: #1a1011;
-  --code-bg: #161618;
-  --code-text: #f5f5f7;
-  --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+  --bg: var(--canvas);
+  --surface-2: var(--surface-sunken);
+  --text: var(--ink);
+  --muted: var(--ink-secondary);
+  --faint: var(--ink-secondary);
+  --divider: var(--border);
+  --accent: var(--accent-strong);
+  --accent-soft: var(--rose-tint);
+  --accent-contrast: var(--on-accent);
+  --code-text: var(--code-ink);
+  --shadow: var(--shadow-float);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -86,8 +67,6 @@ body {
 }
 .theme-toggle:hover { background: var(--surface-2); transform: translateY(-1px); }
 .theme-toggle .icon-moon { display: none; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
 
 /* ===== Hero ===== */
 .article { padding-top: 0; }
@@ -285,3 +264,27 @@ html.cs-ready .reveal.in { opacity: 1; transform: none; }
   .cta { padding: 1.6rem 1.2rem; }
   .flow { max-width: 100%; }
 }
+
+/* ===== Redesign overrides (docs/design/stage2-spec/DESIGN.md sections 9, 12) ===== */
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px; }
+.theme-toggle { display: none !important; }
+.eyebrow { color: var(--accent-strong); font-family: var(--font-body); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transform: none !important; }
+.btn-sm { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+.btn-primary, .btn-solid { background: var(--rose-tint); color: var(--rose-ink); border: 1.5px solid var(--rose-edge); }
+.btn-primary:hover:not(:disabled), .btn-solid:hover { background: var(--rose-tint-hover); box-shadow: var(--shadow-float-hover); }
+.btn-primary:active:not(:disabled), .btn-solid:active { background: var(--rose-tint-active); box-shadow: none; }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--edge-strong); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-sunken); color: var(--ink); border-color: var(--edge-strong); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--surface-sunken) !important; border-color: var(--border) !important; color: var(--ink-disabled) !important; opacity: 1 !important; cursor: not-allowed; box-shadow: none !important; }
+.cs-title { font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.prose, .prose p, .prose li { font-size: 1.125rem; line-height: 1.7; }
+.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+pre, code { font-family: var(--font-mono); }
+pre { font-size: 15px; }
+#tldr, #before-after, #try { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-float); padding: clamp(20px, 3vw, 32px); }
+.block { margin-top: 48px; }
+.ba-card { background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius-inner); }
+.ba-tag { background: var(--surface); color: var(--ink); border: 1.5px solid var(--edge-strong); font-family: var(--font-body); font-weight: 700; }
+.codeblock { background: var(--code-bg); color: var(--code-ink); overflow-x: auto; }

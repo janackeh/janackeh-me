@@ -1,84 +1,52 @@
 /* ============================================================
-   Call-Note Drafting Demo — demo.css
+   Call-Note Drafting Demo: demo.css
    Matches the janackeh.me brand system (rose gold, Apple-clean)
    ============================================================ */
 
 :root,
-[data-theme='light'] {
-  --color-bg: #fbfbfd;
-  --color-surface: #ffffff;
+:root {
+  --color-bg: var(--canvas);
+  --color-surface: var(--surface);
   --color-surface-2: #f5f5f7;
-  --color-surface-offset: #f2f2f5;
-  --color-divider: #d2d2d7;
-  --color-border: #e3e3e8;
-  --color-text: #1d1d1f;
-  --color-text-muted: #6e6e73;
-  --color-text-faint: #86868b;
-  --color-text-inverse: #fbfbfd;
+  --color-surface-offset: var(--surface-sunken);
+  --color-divider: var(--border);
+  --color-border: var(--edge-strong);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-secondary);
+  --color-text-faint: var(--ink-secondary);
+  --color-text-inverse: var(--surface);
 
-  --color-primary: #b76e79;
-  --color-primary-hover: #9e5c66;
-  --color-primary-soft: #f7ebed;
+  --color-primary: var(--accent-strong);
+  --color-primary-hover: var(--rose-ink);
+  --color-primary-soft: var(--rose-tint);
 
-  --color-amber-bg: #fff7e6;
-  --color-amber-border: #f3d27a;
-  --color-amber-text: #8a5a00;
-  --color-warn-bg: #fdecec;
-  --color-warn-border: #f3b4b4;
-  --color-warn-text: #9a2424;
+  --color-amber-bg: var(--warning-tint);
+  --color-amber-border: var(--edge-strong);
+  --color-amber-text: var(--warning-ink);
+  --color-warn-bg: var(--danger-tint);
+  --color-warn-border: var(--edge-strong);
+  --color-warn-text: var(--danger-ink);
 
-  --color-add: #1c7a45;
-  --color-add-bg: #e3f4ea;
-  --color-del: #b4232e;
-  --color-del-bg: #fbe6e7;
+  --color-add: var(--success);
+  --color-add-bg: var(--success-tint);
+  --color-del: var(--danger-ink);
+  --color-del-bg: var(--danger-tint);
 
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  --radius-lg: var(--radius-card);
   --radius-full: 9999px;
 
   --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 14px rgba(0,0,0,0.06), 0 12px 28px rgba(0,0,0,0.05);
+  --shadow-sm: var(--shadow-float);
+  --shadow-md: var(--shadow-float-hover);
 
   --content-default: 1120px;
   --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --header-h: 60px;
-}
-
-[data-theme='dark'] {
-  --color-bg: #000000;
-  --color-surface: #161617;
-  --color-surface-2: #1c1c1e;
-  --color-surface-offset: #202022;
-  --color-divider: #2c2c2e;
-  --color-border: #38383a;
-  --color-text: #f5f5f7;
-  --color-text-muted: #a1a1a6;
-  --color-text-faint: #6e6e73;
-  --color-text-inverse: #1d1d1f;
-
-  --color-primary: #d99a9f;
-  --color-primary-hover: #e6adb1;
-  --color-primary-soft: #2a1a1c;
-
-  --color-amber-bg: #2a2110;
-  --color-amber-border: #5c4920;
-  --color-amber-text: #e8c46a;
-  --color-warn-bg: #2a1517;
-  --color-warn-border: #5a2c2f;
-  --color-warn-text: #f0a0a0;
-
-  --color-add: #6fd08a;
-  --color-add-bg: #14271c;
-  --color-del: #f08a8a;
-  --color-del-bg: #2a1517;
-
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-md: 0 4px 14px rgba(0,0,0,0.5);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -303,3 +271,23 @@ a, button, input, textarea, select { transition: color var(--transition-interact
   .seg { flex: 1; text-align: center; }
   .banner { flex-wrap: wrap; }
 }
+
+/* ===== Redesign overrides (docs/design/stage2-spec/DESIGN.md sections 9, 12) ===== */
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px; }
+.theme-toggle { display: none !important; }
+.eyebrow { color: var(--accent-strong); font-family: var(--font-body); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transform: none !important; }
+.btn-sm { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+.btn-primary, .btn-solid { background: var(--rose-tint); color: var(--rose-ink); border: 1.5px solid var(--rose-edge); }
+.btn-primary:hover:not(:disabled), .btn-solid:hover { background: var(--rose-tint-hover); box-shadow: var(--shadow-float-hover); }
+.btn-primary:active:not(:disabled), .btn-solid:active { background: var(--rose-tint-active); box-shadow: none; }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--edge-strong); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-sunken); color: var(--ink); border-color: var(--edge-strong); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--surface-sunken) !important; border-color: var(--border) !important; color: var(--ink-disabled) !important; opacity: 1 !important; cursor: not-allowed; box-shadow: none !important; }
+.card { border-radius: var(--radius-card); border: 1px solid var(--border); box-shadow: var(--shadow-float); }
+.demo-title { font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.select, .textarea, .field-input, .field-area { border: 1.5px solid var(--edge-strong) !important; border-radius: 14px; }
+.copy-btn { min-height: 44px; padding: 8px 12px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+.card-hint { font-family: var(--font-body); font-size: 0.875rem; }
+.demo-label, .disclaimer-row { font-family: var(--font-body); font-size: 0.9375rem; color: var(--ink-secondary); }
