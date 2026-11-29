@@ -28,7 +28,7 @@ body {
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 200;
   background: var(--accent); color: var(--accent-contrast);
-  padding: 0.6rem 1rem; border-radius: 0 0 8px 0; font-size: 0.85rem; font-weight: 500;
+  padding: 0.6rem 1rem; border-radius: 0 0 8px 0; font-size: 0.875rem; font-weight: 500;
 }
 .skip-link:focus { left: 0; }
 
@@ -75,7 +75,7 @@ body {
   text-align: center;
 }
 .eyebrow {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 500;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 500;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
   margin-bottom: 1.2rem;
 }
@@ -89,13 +89,13 @@ body {
 }
 .cs-meta {
   margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
-  align-items: center; font-size: 0.82rem; color: var(--faint);
+  align-items: center; font-size: 0.875rem; color: var(--faint);
 }
 .meta-chip {
   padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
   background: var(--surface); color: var(--muted); font-weight: 500;
 }
-.meta-dot { color: var(--divider); }
+.meta-dot { color: var(--ink-secondary); }
 
 /* ===== Prose ===== */
 .prose { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 4rem; }
@@ -133,7 +133,7 @@ body {
 .flow-step.accent { border-color: var(--accent); background: var(--accent-soft); }
 .flow-num {
   width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2);
-  color: var(--muted); font-size: 0.8rem; font-weight: 700;
+  color: var(--muted); font-size: 0.875rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .flow-step.accent .flow-num { background: var(--accent); color: var(--accent-contrast); }
@@ -153,9 +153,9 @@ body {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0.6rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border);
 }
-.codecard-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--faint); }
+.codecard-label { font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; color: var(--faint); }
 .copy-btn {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 500;
   color: var(--accent); background: transparent; border: 1px solid var(--accent);
   padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; transition: background 0.2s, color 0.2s;
 }
@@ -164,7 +164,7 @@ body {
 .codeblock {
   margin: 0; padding: 1.2rem 1.3rem; overflow-x: auto;
   background: var(--code-bg); color: var(--code-text);
-  font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; line-height: 1.6;
   white-space: pre;
 }
 .codeblock code { font-family: inherit; }
@@ -188,15 +188,15 @@ body {
 }
 .ba-after { border-color: var(--accent); background: var(--accent-soft); }
 .ba-tag {
-  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem;
   font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.7rem;
   background: var(--surface-2); color: var(--muted);
 }
 .ba-after .ba-tag { background: var(--accent); color: var(--accent-contrast); }
-.ba-label { font-size: 0.82rem; color: var(--faint); margin-bottom: 0.6rem; font-style: italic; }
+.ba-label { font-size: 0.875rem; color: var(--faint); margin-bottom: 0.6rem; font-style: italic; }
 .ba-text { font-size: 0.9rem; line-height: 1.55; color: var(--text); margin-bottom: 0.6rem; }
-.note-inline { font-size: 0.82rem; color: var(--faint); font-style: italic; margin-top: -0.3rem; }
+.note-inline { font-size: 0.875rem; color: var(--faint); font-style: italic; margin-top: -0.3rem; }
 
 /* ===== Steps ===== */
 .steps { list-style: none; counter-reset: step; margin: 1.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -204,7 +204,7 @@ body {
 .steps li::before {
   content: counter(step); position: absolute; left: 0; top: 0;
   width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent);
-  color: var(--accent-contrast); font-size: 0.82rem; font-weight: 700;
+  color: var(--accent-contrast); font-size: 0.875rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
 }
 
@@ -216,7 +216,7 @@ body {
   display: flex; flex-direction: column; gap: 0.25rem;
 }
 .stack-name { font-weight: 700; font-size: 0.95rem; }
-.stack-role { font-size: 0.82rem; color: var(--muted); }
+.stack-role { font-size: 0.875rem; color: var(--muted); }
 
 /* ===== CTA ===== */
 .cta {
@@ -235,7 +235,7 @@ body {
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
 .btn-ghost:hover { border-color: var(--accent); }
 
-.disclaimer { font-size: 0.8rem; color: var(--faint); margin-top: 2.5rem; text-align: center; }
+.disclaimer { font-size: 0.875rem; color: var(--faint); margin-top: 2.5rem; text-align: center; }
 
 /* ===== Footer ===== */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
@@ -288,3 +288,6 @@ pre { font-size: 15px; }
 .ba-card { background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius-inner); }
 .ba-tag { background: var(--surface); color: var(--ink); border: 1.5px solid var(--edge-strong); font-family: var(--font-body); font-weight: 700; }
 .codeblock { background: var(--code-bg); color: var(--code-ink); overflow-x: auto; }
+
+/* Design QA fixes (DESIGN-QA-RESULT.md B6, F5) */
+.copy-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding-left: 0.9rem; padding-right: 0.9rem; }

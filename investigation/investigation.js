@@ -308,12 +308,13 @@
   function renderFlags() {
     const grid = $('#flagsGrid');
     grid.innerHTML = FLAG_DEFS.map(f =>
-      `<button type="button" class="flag-chip${state.flags[f.key] ? ' is-on' : ''}" data-flag="${f.key}">` +
-      `<span class="flag-dot"></span>${esc(f.label)}</button>`).join('');
+      `<button type="button" class="flag-chip${state.flags[f.key] ? ' is-on' : ''}" data-flag="${f.key}" aria-pressed="${state.flags[f.key] ? 'true' : 'false'}">` +
+      `<span class="flag-dot" aria-hidden="true"></span><svg class="flag-check" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(f.label)}</button>`).join('');
     $$('.flag-chip', grid).forEach(btn => btn.addEventListener('click', () => {
       const k = btn.dataset.flag;
       state.flags[k] = !state.flags[k];
       btn.classList.toggle('is-on', state.flags[k]);
+      btn.setAttribute('aria-pressed', state.flags[k] ? 'true' : 'false');
       renderDownstream();
     }));
   }
@@ -502,7 +503,11 @@
       entries.forEach(e => {
         if (e.isIntersecting) {
           const z = zones.find(z => z.id === e.target.id);
-          if (z) $$('.playbook-steps li').forEach(li => li.classList.toggle('is-active', li.dataset.step === z.step));
+          if (z) $$('.playbook-steps li').forEach(li => {
+            const on = li.dataset.step === z.step;
+            li.classList.toggle('is-active', on);
+            if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });

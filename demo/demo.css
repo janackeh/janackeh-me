@@ -7,7 +7,7 @@
 :root {
   --color-bg: var(--canvas);
   --color-surface: var(--surface);
-  --color-surface-2: #f5f5f7;
+  --color-surface-2: var(--surface-sunken);
   --color-surface-offset: var(--surface-sunken);
   --color-divider: var(--border);
   --color-border: var(--edge-strong);
@@ -98,7 +98,7 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 /* ---------- Hero ---------- */
 .demo-hero { padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem; }
 .eyebrow {
-  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em;
+  font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--color-primary); margin-bottom: 1rem;
 }
 .demo-title {
@@ -107,7 +107,7 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 }
 .demo-sub { color: var(--color-text-muted); max-width: 60ch; font-size: 1.0625rem; line-height: 1.55; }
 .demo-label {
-  margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-text-faint);
+  margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-text-faint);
   font-family: var(--font-mono); max-width: 70ch;
 }
 
@@ -138,7 +138,7 @@ a, button, input, textarea, select { transition: color var(--transition-interact
   padding: 1.25rem 1.5rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
 }
 .control { display: flex; flex-direction: column; gap: 0.4rem; min-width: 180px; }
-.control-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.control-label { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
 .control-actions { margin-left: auto; }
 .select {
   appearance: none; -webkit-appearance: none;
@@ -151,7 +151,7 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 .select:focus-visible { border-color: var(--color-primary); }
 .segmented { display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-full); padding: 3px; background: var(--color-surface-2); }
 .seg {
-  padding: 0.4rem 0.9rem; font-size: 0.8125rem; font-family: inherit; color: var(--color-text-muted);
+  padding: 0.4rem 0.9rem; font-size: 0.875rem; font-family: inherit; color: var(--color-text-muted);
   border-radius: var(--radius-full); font-weight: 500; cursor: pointer;
 }
 .seg.active { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
@@ -168,10 +168,10 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .card-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
-.card-hint { font-size: 0.75rem; color: var(--color-text-faint); font-family: var(--font-mono); }
+.card-hint { font-size: 0.875rem; color: var(--color-text-faint); font-family: var(--font-mono); }
 
 .warn {
-  font-size: 0.8125rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm);
+  font-size: 0.875rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm);
   background: var(--color-amber-bg); border: 1px solid var(--color-amber-border); color: var(--color-amber-text);
 }
 .warn-strong { background: var(--color-warn-bg); border-color: var(--color-warn-border); color: var(--color-warn-text); }
@@ -189,24 +189,24 @@ a, button, input, textarea, select { transition: color var(--transition-interact
   background: var(--color-warn-bg); border: 1px solid var(--color-warn-border); color: var(--color-warn-text);
 }
 .pii-title { font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.25rem; }
-.pii-text { font-size: 0.8125rem; }
-.pii-list { margin: 0.5rem 0 0.75rem; padding-left: 1.1rem; font-size: 0.8125rem; font-family: var(--font-mono); }
+.pii-text { font-size: 0.875rem; }
+.pii-list { margin: 0.5rem 0 0.75rem; padding-left: 1.1rem; font-size: 0.875rem; font-family: var(--font-mono); }
 .pii-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .input-actions { display: flex; align-items: center; gap: 0.875rem; }
-.status-text { font-size: 0.8125rem; color: var(--color-text-muted); font-family: var(--font-mono); }
+.status-text { font-size: 0.875rem; color: var(--color-text-muted); font-family: var(--font-mono); }
 
 /* ---------- Output ---------- */
 .output-empty { text-align: center; padding: 2.5rem 1rem; color: var(--color-text-faint); }
 .output-empty p { font-size: 0.9375rem; }
-.output-empty-hint { font-size: 0.8125rem; margin-top: 0.5rem; }
+.output-empty-hint { font-size: 0.875rem; margin-top: 0.5rem; }
 .output-empty-hint strong { color: var(--color-text-muted); }
 
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
 .field-head { display: flex; align-items: center; justify-content: space-between; }
-.field-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.field-label { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
 .copy-btn {
-  font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-primary);
+  font-size: 0.875rem; font-family: var(--font-mono); color: var(--color-primary);
   background: none; border: none; cursor: pointer; padding: 0.2rem 0.3rem; border-radius: 4px;
 }
 .copy-btn:hover { color: var(--color-primary-hover); }
@@ -221,10 +221,10 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 
 .output-actions { display: flex; align-items: center; gap: 0.875rem; }
 .diff-panel { margin-top: 0.5rem; padding: 1rem; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.diff-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5rem; }
+.diff-title { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5rem; }
 .diff-block { font-size: 0.9rem; line-height: 1.6; padding: 0.4rem 0; border-top: 1px dashed var(--color-border); }
 .diff-block:first-of-type { border-top: none; }
-.diff-block::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+.diff-block::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
 .diff-add { background: var(--color-add-bg); color: var(--color-add); text-decoration: none; border-radius: 3px; padding: 0 1px; }
 .diff-del { background: var(--color-del-bg); color: var(--color-del); text-decoration: line-through; border-radius: 3px; padding: 0 1px; }
 .diff-unchanged { color: var(--color-text-muted); }
@@ -236,7 +236,7 @@ a, button, input, textarea, select { transition: color var(--transition-interact
   padding: 0.65rem 1.3rem; border-radius: var(--radius-full); font-size: 0.9375rem; font-weight: 500;
   text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; border: none;
 }
-.btn-sm { padding: 0.5rem 1rem; font-size: 0.8125rem; }
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
 .btn-primary { background: var(--color-primary); color: var(--color-text-inverse); }
 .btn-primary:hover { background: var(--color-primary-hover); box-shadow: var(--shadow-sm); }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
@@ -246,11 +246,11 @@ a, button, input, textarea, select { transition: color var(--transition-interact
 
 /* ---------- Footer ---------- */
 .demo-footer { margin-top: 2rem; border-top: 1px solid var(--color-border); padding: 2.5rem 0 2.5rem; background: var(--color-surface-2); }
-.footer-note { font-size: 0.8125rem; color: var(--color-text-muted); max-width: 75ch; }
+.footer-note { font-size: 0.875rem; color: var(--color-text-muted); max-width: 75ch; }
 .footer-links { margin-top: 0.75rem; display: flex; gap: 1.5rem; }
 .footer-links a { font-size: 0.875rem; color: var(--color-primary); text-decoration: none; font-weight: 500; }
 .footer-links a:hover { color: var(--color-primary-hover); }
-.footer-copy { margin-top: 1rem; font-size: 0.75rem; color: var(--color-text-faint); font-family: var(--font-mono); }
+.footer-copy { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-faint); font-family: var(--font-mono); }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms cubic-bezier(0.16,1,0.3,1), transform 600ms cubic-bezier(0.16,1,0.3,1); }
@@ -291,3 +291,10 @@ body { background: var(--canvas); color: var(--ink); font-family: var(--font-bod
 .copy-btn { min-height: 44px; padding: 8px 12px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
 .card-hint { font-family: var(--font-body); font-size: 0.875rem; }
 .demo-label, .disclaimer-row { font-family: var(--font-body); font-size: 0.9375rem; color: var(--ink-secondary); }
+
+/* Design QA fixes (DESIGN-QA-RESULT.md B3, B6) */
+.segmented { gap: 6px; border: 0; padding: 0; background: transparent; flex-wrap: wrap; }
+.seg { min-height: 44px; font-size: 1rem; background: var(--surface); border: 1.5px solid var(--edge-strong); color: var(--ink); font-weight: 500; padding: 0 1rem; display: inline-flex; align-items: center; justify-content: center; }
+.seg:not(.active):hover { background: var(--surface-sunken); }
+.seg.active, .seg[aria-pressed="true"] { background: var(--rose-tint); border: 2px solid var(--accent-strong); color: var(--rose-ink); font-weight: 700; box-shadow: none; }
+.select { min-height: 44px; }
