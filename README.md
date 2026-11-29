@@ -34,7 +34,7 @@ python3 -m http.server 8000
 
 The site is hosted on **Cloudflare Workers (static assets)**, Worker `index`. To deploy:
 
-1. Build a package of the repo contents with the folder layout intact, leaving out `.git`, `docs/` and `banner.html` (an unlinked banner source).
+1. Build a package of the repo contents with the folder layout intact, leaving out `.git` and `docs/`.
 2. Cloudflare dashboard, Workers and Pages, the `index` Worker, create a new deployment.
 3. Upload the package and deploy.
 4. Hard refresh janackeh.me and check every page.
