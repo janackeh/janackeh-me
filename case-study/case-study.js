@@ -72,7 +72,15 @@
     links.forEach(function (a) {
       var el = document.getElementById(a.getAttribute('href').slice(1));
       if (el) map[el.id] = a;
-      a.addEventListener('click', function () { if (!mq.matches) d.open = false; });
+      a.addEventListener('click', function () {
+        if (mq.matches) return;
+        d.open = false;
+        /* F12: move focus to the target section so keyboard and screen reader users land there */
+        var target = el;
+        if (!target) return;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
     });
     var ids = Object.keys(map);
     var ticking = false;

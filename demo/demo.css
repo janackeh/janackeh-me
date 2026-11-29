@@ -299,8 +299,8 @@ body { background: var(--canvas); color: var(--ink); font-family: var(--font-bod
 .seg.active, .seg[aria-pressed="true"] { background: var(--rose-tint); border: 2px solid var(--accent-strong); color: var(--rose-ink); font-weight: 700; box-shadow: none; }
 .select { min-height: 44px; }
 
-/* F9: mode pills stack full width below 360px */
-@media (max-width: 359px) {
+/* F9, F9b: mode pills stack full width below 400px */
+@media (max-width: 399px) {
   .segmented { flex-direction: column; width: 100%; }
   .seg { width: 100%; }
 }
