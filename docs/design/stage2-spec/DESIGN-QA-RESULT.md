@@ -132,3 +132,78 @@
 
 ## Fix count in this loop
 0 build fixes by Design Style (QA only). 1 spec correction: rev 2.2, sections 7.3, 11 and 14. token_check rerun: 54 of 54 pass, 0 dash characters.
+
+---
+
+# Round 2 (re-QA)
+
+**Verdict: PASS WITH FOLLOW-UPS.** All 7 blockers (B1 to B7) are fixed, and nothing that passed in round 1 has regressed. No blocking issues remain, so design QA no longer blocks release. Release still depends on Website Bot's other release criteria and on her separate deploy authorization, as defined in the release plan.
+**Run:** Nov 28, 2026, about 11:15 to 11:40 PM PT, by Design Style.
+**Build tested:** PR #2 at HEAD a03522fb14959286472f620721b858af418611e3 (the PR head and the local HEAD match; the tree is clean). The fixes are in c736736. a03522f changes only README.md. Served by http://localhost:8765 from /workspace/website/janackeh-me.
+**Spec:** DESIGN.md rev 2.2, plus rev 2.3 notes added after this round (accepted tab padding and the 1.5px edge ruling).
+**Widths:** 1440, 1200, 1199, 1024, 768, 390, 360 and 320 (900 tall, DPR 1, headless Chrome).
+**Not relied on:** Website Bot's release/qa/ evidence and QA-REPORT.md rows 30 to 37. All results below are from my own renders.
+**Evidence:**
+- qa-work/r2/: render.json, interact.json, b.json, token-check.json, text-*.txt, plus the scripts interact.py, b.py and detail.py.
+- qa-shots/round2/:
+  - Full pages: {home, demo, case-study, mispick-verification, investigation}-{8 widths}.png
+  - Engine tabs at every width: engine-tabs-{w}.png
+  - Fix close-ups: investigation-flags-1440.png and -360.png, investigation-steps-1440.png and -360.png, investigation-inputs-1440.png and -360.png, demo-seg-1440.png, -390.png and -320.png
+  - Regression shots: focus, nav and reduced-motion images
+
+## Blocker re-check
+
+| ID | Fix | Evidence (round 2) | Result |
+|---|---|---|---|
+| B1 | Engine tab labels | `.stage-label` overflow-wrap is now normal. At every width, every label is 1 line, label scrollWidth equals clientWidth, and every tab is 44px tall. Rows: 1 at 1440 and 1200; 2 x 2 at 1199, 1024, 768, 390 and 360; 1 column at 320. Narrowest room left after "Investigate": 17px at 1200 and 360 (engine-tabs-1200.png, engine-tabs-360.png) | PASS |
+| B2 | Flag chips | aria-pressed starts "false" and becomes "true" on click and on Space (focus stays on the chip). Selected: #FCE5F1 fill, 2px #852D60 border, weight 700, check icon. Unselected: white fill, #857A88 border, weight 500, dot. 44px tall, 14px text (investigation-flags-1440.png) | PASS |
+| B3 | Demo mode toggle | Selected: aria-pressed true, #FCE5F1 fill, 2px #852D60 border, weight 700. Unselected: white fill, #857A88 border, weight 500. 16px text; 44px tall at 1440, 48px at 390 (demo-seg-1440.png) | PASS |
+| B4 | Investigation inputs | `.spec-input` has a #857A88 border on white (4.09:1), is 48px tall with 15px text, at every width (investigation-inputs-1440.png) | PASS |
+| B5 | Text floor | render_check min font is 14px on all 5 pages at all 8 widths (round 1: 10.56 to 12px) | PASS |
+| B6 | Target sizes | Every button, chip, select and input is 44px or more at all widths: copy-btn 44, reset-btn 44, seg 44 to 70, select 44, spec-input 48. The only items under 44px are inline text links (exempt) and 3 demo and investigation footer links that are 22px tall. Those are spaced 24px or more apart horizontally, so they meet the 2.5.8 spacing exception (see F11) | PASS |
+| B7 | Playbook steps | Active steps get aria-current="step", label weight 700 (inactive 500), and a 2px #852D60 ring on the number. Inactive steps have no aria-current (investigation-steps-1440.png) | PASS |
+
+## Website Bot's notes
+1. **Tab padding trimmed by 2 to 3px and badge gap by 2px:** accepted. All labels fit on one line, and the targets stay 44px. Recorded in DESIGN.md rev 2.3.
+2. **1.5px edges paint as 1px at DPR 1:** accepted, so no need for 2px. WCAG 1.4.11 sets a contrast requirement, not a width requirement. #857A88 measures 4.09:1 on white and 3.83:1 on canvas, and #C2337E 4.83:1. At DPR 2 and above, 1.5px renders as 1.5px. The selected states that carry meaning already use 2px. Recorded in rev 2.3.
+3. **Proof strip reverted to stacked:** stays a follow-up (F1). The stacked version still reads cleanly at 1199 and 1440 (home-1199.png, home-1440.png).
+4. **banner.html out of the deploy ZIP:** confirmed. 0 matches for banner in release/janackeh-me-redesign.zip, and `sha256sum -c` passes. F3 is closed for the deploy, though the file is still in the repo.
+
+## Regression on round 1 passes
+
+| ID | Item | Evidence | Result |
+|---|---|---|---|
+| R1 | Tokens and pairs | Spec: 32 tokens, 54 of 54 pairs pass. Shipped tokens.css with the spec pairs: 54 of 54. tokens.css is unchanged since 86bef9b. 0 banned accents | PASS |
+| R2 | Rendered contrast | render_check: 0 text fails on every page at every width (the round 1 meta-dot failure is fixed: aria-hidden true, #514958) | PASS |
+| R3 | Non-token colors | Only #fff (same as --surface) remains. #f5f5f7 is gone from demo.css and investigation.css (F6 closed) | PASS |
+| R4 | Homepage type and layout | H1 52 / 48 / 48 / 44.1 / 38.5 / 30.2 / 30 / 30px across the 8 widths; body 17px; Satoshi. Hero split, Working method offset and bento unchanged | PASS |
+| R5 | Overflow | 0px on all 5 pages at all 8 widths | PASS |
+| R6 | Nav | Same labels and targets on every page. At 390 the menu works: aria-expanded flips, 6 links at 48px each, Escape closes and returns focus to Menu (nav-menu-open-390.png) | PASS |
+| R7 | Engine aria and keyboard | tablist, roving tabindex, Arrow, Home and End with wrap; Tab moves into the panel; selected cue is a 2px #852D60 border, weight 700 and a filled badge; Start over is aria-disabled at the start and resets with focus on tab 1 | PASS |
+| R8 | Graphics and reduced motion | Under reduced motion: stage animation 0.001s with no transform, 0 reveal elements hidden or moved, 0 method animations. Method graphic copy unchanged | PASS |
+| R9 | Buttons and focus | Primary and secondary styles unchanged. Every focusable has a ring; lowest ring contrast 6.8:1 | PASS |
+| R10 | 13.4 strings | C1 to C11 each found exactly, including C6. "Los Angeles, CA" appears in Connect and every footer. No SunTrust | PASS |
+| R11 | Banned and private terms | 0 on all 5 pages (same list as Q34, plus "Escalation Specialist" and "Open Source Fellow") | PASS |
+| R12 | Dash and arrow characters | 0 in visible text on all pages at all widths, and 0 in HTML and JS source (characters and entities) | PASS |
+| R13 | Framing and screenshots | Signal framing, "Practical AI workflows", "Decide", "How I put AI to work" and the "Illustration" caption all present; Signal screenshot caption unchanged. Stage 1 now reads "clarify what happened." | PASS |
+| R14 | Homepage nice-to-haves | Standalone text links are now 44px tall (F7 closed). Case-study meta dot fixed (F5 closed) | PASS |
+
+## Follow-ups (not blocking)
+- **F1:** Proof strip three across at 1200 and up, as a trial. Open.
+- **F2:** Case-study sticky "On this page" rail at 1200 and up, plus labeled TL;DR rows (spec 12.4). Open.
+- **F3:** banner.html: excluded from the deploy. Restyle under D6 later or delete it from the repo. Open, low.
+- **F4:** Optionally self-host Satoshi. Open, optional.
+- **F8:** The "Zendesk" label in the real Signal screenshot. FYI for Janackeh. Open.
+- **F9 (new):** At 320 the two demo mode pills wrap to 3 lines each ("Full / summary / (v1)", 68 to 70px tall). Usable and readable, but awkward. Stack them full width below 360px (demo.css `.segmented` flex-direction column, `.seg` width 100%). demo-seg-320.png.
+- **F10 (new):** At 360 the investigation "Received" inputs sit beside their labels, so the values are cut off inside the field ("LEESON C4D17FK"). The field still scrolls and can be edited. Put the label above the input below 480px. investigation-360.png.
+- **F11 (new):** Demo and investigation footer links ("Read the case study", "README", "View on GitHub") are 22px tall. They pass through the spacing exception, but padding them to 44px would match her standard.
+- **Closed this round:** F5, F6, F7.
+
+## Not tested (unchanged from round 1)
+- Safari, iOS, Firefox or a physical device.
+- Screen reader.
+- 200% and 400% zoom.
+- Lighthouse and axe.
+- External link status.
+
+Fix count this round: 0 build fixes by Design Style. 1 spec note (rev 2.3: header and change log). token_check: 54 of 54 pass, 0 dash characters.
