@@ -319,14 +319,14 @@
   }
 
   function renderCompare(cmp) {
-    const head = `<div class="cmp-head"><span>Spec</span><span class="cmp-col-ordered">Ordered</span><span>Received</span><span>Status</span></div>`;
+    const head = `<div class="cmp-head" role="row"><span role="columnheader">Spec</span><span class="cmp-col-ordered" role="columnheader">Ordered</span><span role="columnheader">Received</span><span role="columnheader">Status</span></div>`;
     const rows = cmp.rows.map(r =>
-      `<div class="cmp-row"><span class="cmp-field">${esc(r.field)}</span>` +
-      `<span class="cmp-val ordered">${esc(r.ordered)}</span>` +
-      `<span class="cmp-val ${r.status === 'mismatch' ? '' : 'muted'}">${esc(r.received)}</span>` +
-      `<span class="cmp-status ${r.status}">${r.status}</span></div>`).join('');
+      `<div class="cmp-row" role="row"><span class="cmp-field" role="rowheader">${esc(r.field)}</span>` +
+      `<span class="cmp-val ordered" role="cell">${esc(r.ordered)}</span>` +
+      `<span class="cmp-val ${r.status === 'mismatch' ? '' : 'muted'}" role="cell">${esc(r.received)}</span>` +
+      `<span class="cmp-status ${r.status}" role="cell">${r.status}</span></div>`).join('');
     $('#compareTable').innerHTML = head + rows;
-    $('#compareSummary').textContent = `${cmp.matchCount} match · ${cmp.mismatchCount} mismatch · ${cmp.unknownCount} unknown`;
+    $('#compareSummary').textContent = `${cmp.matchCount} match, ${cmp.mismatchCount} mismatch, ${cmp.unknownCount} unknown`;
   }
 
   function renderTree(cls) {

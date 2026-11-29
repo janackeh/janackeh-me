@@ -86,13 +86,13 @@
 
 .stage-panels { list-style: none; margin-top: 16px; display: grid; gap: 12px; }
 .stage-panel { border: 1px solid var(--border); border-radius: var(--radius-inner); padding: 16px; }
-.engine.is-enhanced .stage-panel { border: 0; padding: 4px 0 0; }
+.js .engine .stage-panel { border: 0; padding: 4px 0 0; }
 .engine.is-enhanced .stage-panel.is-entering { animation: stage-in 200ms var(--ease-out); }
 @keyframes stage-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .engine.is-enhanced .stage-panel.is-entering { animation: stage-fade 100ms linear; } @keyframes stage-fade { from { opacity: 0; } to { opacity: 1; } } }
 .stage-body { display: flex; gap: 14px; align-items: flex-start; }
 .stage-heading { font-size: 18px; font-weight: 700; line-height: 1.3; }
-.engine.is-enhanced .stage-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.js .engine .stage-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .stage-num { color: var(--ink-secondary); font-weight: 600; }
 .stage-body p { color: var(--ink-secondary); font-size: 16px; margin-top: 4px; }
 .scenario { margin-top: 14px; background: var(--surface-sunken); border: 1px solid var(--edge-strong); border-radius: var(--radius-inner); }
@@ -240,3 +240,8 @@
   .connect-card > .contact-rows { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
   .connect-card > .hero-cta { grid-column: 2; }
 }
+/* Reserve the enhanced layout before app.js runs so the engine does not shift (CLS) */
+.js .engine .stage-panels { display: block; }
+.js .engine .stage-tabs[hidden] { display: grid; }
+.js .engine:not(.is-enhanced) .stage-item + .stage-item { display: none; }
+.js .engine:not(.is-enhanced) [data-engine-reset][hidden] { display: inline-flex; visibility: hidden; }

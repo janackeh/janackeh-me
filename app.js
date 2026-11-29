@@ -15,6 +15,7 @@
   engine.classList.add('is-enhanced');
   tablist.hidden = false;
   list.setAttribute('role', 'presentation');
+  Array.prototype.forEach.call(list.children, function (li) { li.setAttribute('role', 'presentation'); });
   panels.forEach(function (p, i) {
     p.setAttribute('role', 'tabpanel');
     p.setAttribute('aria-labelledby', tabs[i].id);
