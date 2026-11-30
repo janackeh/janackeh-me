@@ -38,6 +38,29 @@
 .hero-intro { padding-top: 8px; }
 @media (min-width: 900px) { .hero-intro { padding-top: 40px; } }
 .hero-title { font-size: var(--fs-display); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 14px; }
+/* Hero headline, matched to the LinkedIn banner (Nov 29, 2026): kicker, "better" in a signature highlight box,
+   second line in a rose to violet text gradient. Pairs measured in docs/design/stage2-spec/DESIGN.md section 7.1. */
+.hero-kicker .kicker-part { white-space: nowrap; }
+.hero-kicker .kicker-sep { display: inline-block; margin: 0 0.6em; }
+.hero-line { display: block; }
+.hero-mark {
+  display: inline-block; background: var(--signature); color: var(--ink);
+  padding: 0 0.16em 0.04em; margin: 0 0.02em; border-radius: 6px; white-space: nowrap;
+}
+.hero-line-fix { color: var(--rose-edge); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-line-fix {
+    background-image: linear-gradient(90deg, var(--rose-edge) 0%, var(--focus) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    padding-bottom: 0.06em;
+  }
+  .hero-line-fix { display: block; width: fit-content; }
+}
+@media (forced-colors: active) {
+  .hero-mark { background: Mark; color: MarkText; forced-color-adjust: none; }
+  .hero-line-fix { background: none; -webkit-text-fill-color: CanvasText; color: CanvasText; }
+}
 .hero-role { font-size: var(--fs-small); font-weight: 500; color: var(--ink-secondary); }
 .hero-lede { font-size: var(--fs-body-lg); line-height: 1.55; color: var(--ink-secondary); max-width: 34rem; margin-top: 14px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
