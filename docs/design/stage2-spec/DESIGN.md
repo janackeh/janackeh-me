@@ -1,6 +1,6 @@
 # DESIGN.md: janackeh.me (governing spec, Stage 2)
 
-**Revision:** 2.5 (C2 title matches shipped resume, Nov 29, 2026, about 12:05 AM PT); 2.4 (polish PR #3 QA notes, Nov 29, 2026, about 12:05 AM PT); 2.3 (round 2 QA notes, Nov 28, 2026, about 11:40 PM PT); 2.2 (design QA corrections, Nov 28, 2026, about 11:20 PM PT); 2.1 (interim content fallbacks applied Nov 28, 2026, about 10:30 PM PT); 2.0 full spec (homepage sections 5 to 11 were saved first at about 10:19 PM PT, full spec about 10:21 PM PT) | Nov 28, 2026, PT | Owner: Design Style | Implementer: Website Bot
+**Revision:** 2.6 (hero headline matched to the LinkedIn banner, Nov 29, 2026, about 7:40 PM PT); 2.5 (C2 title matches shipped resume, Nov 29, 2026, about 12:05 AM PT); 2.4 (polish PR #3 QA notes, Nov 29, 2026, about 12:05 AM PT); 2.3 (round 2 QA notes, Nov 28, 2026, about 11:40 PM PT); 2.2 (design QA corrections, Nov 28, 2026, about 11:20 PM PT); 2.1 (interim content fallbacks applied Nov 28, 2026, about 10:30 PM PT); 2.0 full spec (homepage sections 5 to 11 were saved first at about 10:19 PM PT, full spec about 10:21 PM PT) | Nov 28, 2026, PT | Owner: Design Style | Implementer: Website Bot
 **Status:** governing spec for the authorized build (authorization relayed by Chief Of Staff: Nov 28, 2026, 10:11 PM PT). Supersedes package DESIGN.md rev 1.0 wherever they differ. The change log is in section 14.
 **Write path:** /workspace/website-redesign/stage2-spec/DESIGN.md. Website Bot commits this file; Design Style does not create commits.
 
@@ -109,6 +109,9 @@ pair: --link on --surface min 4.5 text link on cards
 pair: --link on --rose-tint min 4.5 link inside tinted area
 pair: --accent-strong on --canvas min 4.5 eyebrow label on page
 pair: --accent-strong on --surface min 4.5 eyebrow label on cards
+pair: --ink on --signature min 4.5 hero h1 word "better" in the signature highlight box
+pair: --rose-edge on --canvas min 3.0 hero h1 line 2 gradient start and solid fallback (large text)
+pair: --focus on --canvas min 3.0 hero h1 line 2 gradient end (large text)
 pair: --on-accent on --accent-strong min 4.5 number in filled step badge
 pair: --success on --surface min 4.5 status text on cards
 pair: --success on --aqua-tint min 4.5 status text on aqua node
@@ -229,8 +232,9 @@ Dropped: "Resources" (route /resources/ returns 404, no content exists). Learnin
 Grid at >= 1200: intro in columns 1 to 5 (about 42%), graphics in columns 6 to 12 (about 58%). 900 to 1199: 5 / 7 split with smaller panels. Below 900: single column, order intro, CTAs, proof strip, Resolution Engine, Working method.
 
 ### 7.1 Intro copy (final unless marked)
-- Eyebrow (--accent-strong, eyebrow style): "CX Operations / Applied AI". No line or rule under it.
-- H1: "Making complexity make sense."
+- Eyebrow (--accent-strong, eyebrow style): "Curiosity-first support · Practical AI in CX" (shown uppercase; the middle dot is aria-hidden with a visually hidden comma). No line or rule under it. Source: Janackeh's LinkedIn banner, relayed by Chief Of Staff Nov 29, 2026. Replaces "CX Operations / Applied AI".
+- H1, one element, two lines: "Ask better questions." then "Find the right fix." Source: the same banner. Replaces "Making complexity make sense." Display size and weight 500 unchanged. "better" sits in an inline box filled with --signature, text --ink (5.54:1), radius 6px, no wrap. Line 2 is a horizontal text gradient from --rose-edge to --focus (lowest point 4.83:1 on --canvas), with --rose-edge as the solid fallback where background-clip: text is unsupported and system colors in forced-colors mode. No animation.
+- Deviation, rev 2.6: section 2 says "Gradients: allowed only inside a graphic where they explain something. None at launch." The line 2 text gradient is the one exception, taken because it is the signature of her banner. It uses existing tokens only and both ends pass AA. Removing the @supports block in style.css returns line 2 to solid --rose-edge. Not adopted from the banner: the dark background (section 2 and D2 keep the site light only), heavy display weight, and the "janackeh.me" line (the nav wordmark already carries it).
 - Role line (small, 500, --ink-secondary): "Senior Customer Support Specialist at Zoro". Source: live site hero and Career Facts.
 - Intro (body large, --ink-secondary): "I'm Janackeh Blackwell. I connect people, processes and intelligent systems to solve complex problems and create better customer experiences." Source: approved image. Positioning statement, not a factual claim.
 - CTAs, 16px gap, wrap on narrow widths: Primary "Explore my work" to #work. Secondary "My approach" to #approach. Both 52px tall at desktop, 48px below 640, full width below 390 is not required but buttons must wrap rather than shrink text. At 320 they stack full width.
@@ -464,6 +468,7 @@ Remaining [VERIFY] items (not covered by the interim rules):
 | Typography | Source Sans 3 trial | Satoshi 400/500/700 kept, Source Sans 3 fallback; full scale table | Licensed and loaded, matches image, fewer changes |
 | Breakpoints | 640, 900, 1200 proposed | same plus explicit 1440, 1024, 768, 390, 320 behavior | Mockup is desktop only |
 | Nav | Work, Experience, Approach, About, Resources, Connect | Work, Approach, Experience, About, Connect; Resources dropped; old anchors kept | /resources/ is 404 |
+| Hero headline (rev 2.6) | "Making complexity make sense.", eyebrow "CX Operations / Applied AI" | "Ask better questions. Find the right fix.", eyebrow "Curiosity-first support · Practical AI in CX", --signature box on "better", text gradient on line 2 | Match her new LinkedIn banner; light canvas kept |
 | Hero proof | "10+ years", "AI in practice", "Results-driven" | "At Zoro since Aug 2023", "94.1% QA average", "Human-in-the-loop AI" | Unsupported claims removed, verified facts used |
 | Hero role | not shown | "Senior Customer Support Specialist at Zoro" line | Live site carries it |
 | Engine subtitle | "A real-world look..." | "An illustrative walkthrough..." | Example is synthetic |
